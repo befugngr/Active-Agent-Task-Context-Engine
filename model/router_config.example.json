@@ -1,0 +1,13 @@
+{
+  "_comment": "Fill this in with YOUR fine-tuned (or any) OpenAI-compatible model. The engine's T2 fallback router reads this file when launched with the pluggable backend. Everything else in the system is modelless (deterministic tiers); the model is only woken when those tiers are uncertain AND the expected-value gate says a call is worth it.",
+  "enabled": false,
+  "base_url": "http://localhost:8000",
+  "model": "your-3b-router",
+  "api_key": "EMPTY",
+  "timeout_s": 2.0,
+  "ev_gate": {
+    "price_per_token": 3e-6,
+    "cost_per_call": 7e-5,
+    "min_p_hit": 0.25
+  }
+}
