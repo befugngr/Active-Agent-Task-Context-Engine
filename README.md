@@ -27,24 +27,17 @@ original text when it turns out to need it.
 
 ## How it works
 
-The engine keeps "knowing what exists" and "having the content" separate.
+ne step, in detail
+Your agent is running along, doing its work. The engine watches the OpenTelemetry event stream. When a step boundary arrives (a new user message, the next node in a graph, the next turn of a conversation), the engine builds the context for that step:
 
-1. You load items into the engine. An item is text with an id, a type, and a
-   one line description. Documents, tool schemas, prompts, memory blocks,
-   anything. The engine stores them unchanged.
-2. Your agent runs as usual. The engine listens to its OpenTelemetry spans,
-   so LangGraph, CrewAI, LlamaIndex, AutoGen, the OpenAI Agents SDK, and
-   plain custom agents all work without rewriting your agent.
-3. At each step, the engine builds a short menu for the model to read: item
-   ids and one line descriptions. No full content goes into this call.
-4. A selection model (optional) reads the menu and returns the ids this step
-   needs, plus a guess at what the next step will need. With no model
-   attached, a keyword picker does this instead.
-5. The engine puts the picked items into the step prompt as full text, under
-   a token budget you set. The guess for the next step is kept warm, so the
-   next step often needs no model call at all.
-6. If something is missing, the agent can ask for any item by id at any point
-   in the step and get the exact stored text back.
+Wipe. The step context is rebuilt from zero every step. Nothing leaks in from the previous step unless it is picked again. This keeps behavior predictable and testable.
+Check the warm guess. The previous step's model call may have guessed what this step would need. If that guess exists and nothing has changed (no error happened, the user did not switch topics, the step number matches, the guess has not gone stale), it is used with no model call at all. This is the biggest latency saver.
+Selection. If there is no warm guess, the model is asked: here is the menu, here is what the agent is doing, which ids do we need this step, and which will the next step need? The model only ever sees the menu (ids and one line descriptions), never full content. With no model attached, the keyword picker does this by matching the step text against item descriptions.
+Enforcement. Your policy is applied on top of whatever was picked. Never include items are removed no matter who asked for them. Always include items are added no matter who forgot them. Phase rules apply. The model does not get the final word on anything.
+Fetch. The picked items are read from the store in full text. Each one is checked against its stored SHA-256 hash. Items larger than one page (2048 tokens by default) become a table of contents entry plus their first page. The full item is never truncated or summarized.
+Assembly. The prompt pieces go together in a fixed order: a short header, the list of big item entries, the pages, the small items, a drop notice if anything was cut, and the current user turn. The header and the big item entries sit at the top because models read the edges of a prompt more reliably than the middle. The whole thing is capped at the budget (24,576 tokens by default). If it is over, the engine drops pages first, then whole small items, least relevant first, and names every dropped id in the drop notice. Bytes are never edited to make things fit.
+Warm up the next step. The ids the model guessed for the next step are stored. They came free with the same response, so this costs nothing.
+Fetch back during the step. At any point mid-step, the agent can ask for an item it is missing. The engine returns the exact stored text and charges it against the same budget, making room by dropping pages if needed. A never include item is refused, always. The engine also supports fetching specific pages of a big item, searching the visible menu with a new query, and listing everything that was dropped.
 
 The result is a prompt that stays small and an agent that can still reach
 everything. Like a person working next to a filing cabinet with a good index,
