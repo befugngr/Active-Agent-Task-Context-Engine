@@ -1,0 +1,8 @@
+# JIT context engine — runtime dependencies (all real; no test doubles)
+opentelemetry-sdk>=1.40
+opentelemetry-api>=1.40
+pydantic>=2.7
+httpx>=0.27
+redis>=5.0
+# durable tier (Postgres + pgvector); connection via JIT_PG_DSN
+psycopg2-binary>=2.9

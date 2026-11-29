@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jit-context-engine"
+version = "1.0.0"
+description = "A just in time context and memory system for AI agents. The agent sees a short menu of what is stored and fetches exact content on demand."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "opentelemetry-sdk>=1.40",
+    "opentelemetry-api>=1.40",
+    "pydantic>=2.7",
+    "httpx>=0.27",
+    "redis>=5.0",
+    "psycopg2-binary>=2.9",
+]
+
+[tool.setuptools]
+packages = [
+    "engine",
+    "compiler",
+    "storage",
+    "model",
+    "model.eval",
+    "otel",
+    "otel.mappings",
+    "validation",
+    "eval",
+    "subjects",
+    "subjects.adapters",
+    "training",
+    "training.pipeline",
+]
+
+[tool.setuptools.package-data]
+storage = ["schema.sql"]
+model = ["router_config.example.json"]
+training = ["config.yaml"]
