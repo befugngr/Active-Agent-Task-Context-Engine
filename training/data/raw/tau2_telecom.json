@@ -1,0 +1,388 @@
+{
+ "source": "sierra-research/tau2-bench — telecom domain toolkit",
+ "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/src/tau2/domains/telecom/tools.py",
+ "license": "MIT",
+ "fetched": "2026-11-13",
+ "kind": "tau2_tools",
+ "raw_sha256": "d9d080a61b99a47523c838fe8036451ff7dfbd285946b3e87554e1033cbac44a",
+ "tools": [
+  {
+   "name": "get_id",
+   "description": "",
+   "params": [
+    {
+     "name": "id_type",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "id_name",
+     "type": "Optional[str]",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "get_customer_by_phone",
+   "description": "Finds a customer by their primary contact or line phone number.",
+   "params": [
+    {
+     "name": "phone_number",
+     "type": "str",
+     "required": true,
+     "description": "The phone number to search for."
+    }
+   ]
+  },
+  {
+   "name": "get_customer_by_id",
+   "description": "Retrieves a customer directly by their unique ID.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "The unique identifier of the customer."
+    }
+   ]
+  },
+  {
+   "name": "get_customer_by_name",
+   "description": "Searches for customers by name and DOB. May return multiple matches if names are similar, DOB helps disambiguate.",
+   "params": [
+    {
+     "name": "full_name",
+     "type": "str",
+     "required": true,
+     "description": "The full name of the customer."
+    },
+    {
+     "name": "dob",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "get_available_plan_ids",
+   "description": "Returns all the plans that are available to the user.",
+   "params": []
+  },
+  {
+   "name": "get_details_by_id",
+   "description": "Retrieves the details for a given ID. The ID must be a valid ID for a Customer, Line, Device, Bill, or Plan.",
+   "params": [
+    {
+     "name": "id",
+     "type": "str",
+     "required": true,
+     "description": "The ID of the object to retrieve."
+    }
+   ]
+  },
+  {
+   "name": "suspend_line",
+   "description": "Suspends a specific line (max 6 months). Checks: Line status must be Active. Logic: Sets line status to Suspended, records suspension_start_date.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "reason",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "resume_line",
+   "description": "Resumes a suspended line. Checks: Line status must be Suspended or Pending Activation. Logic: Sets line status to Active, clears suspension_start_date.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "get_bills_for_customer",
+   "description": "Retrieves a list of the customer's bills, most recent first.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer."
+    },
+    {
+     "name": "limit",
+     "type": "int",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "send_payment_request",
+   "description": "Sends a payment request to the customer for a specific bill. Checks: - Customer exists - Bill exists and belongs to the customer - No other bills are already awaiting payment for this customer Logic: Sets bill status to AWAITING_PAYMENT and notifies customer. Warning: This method does not check if the bill is already PAID. Always check the bill status before calling this method.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the bill."
+    },
+    {
+     "name": "bill_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "get_data_usage",
+   "description": "Retrieves current billing cycle data usage for a line, including data refueling amount, data limit, and cycle end date.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "set_data_usage",
+   "description": "Sets the data usage for a line. Note: This method is not decorated as a tool but follows similar error handling.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "data_used_gb",
+     "type": "float",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "enable_roaming",
+   "description": "Enables international roaming on a line.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "disable_roaming",
+   "description": "Disables international roaming on a line.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "transfer_to_human_agents",
+   "description": "Transfer the user to a human agent, with a summary of the user's issue. Only transfer if - the user explicitly asks for a human agent - given the policy and the available tools, you cannot solve the user's issue.",
+   "params": [
+    {
+     "name": "summary",
+     "type": "str",
+     "required": true,
+     "description": "A summary of the user's issue."
+    }
+   ]
+  },
+  {
+   "name": "refuel_data",
+   "description": "Refuels data for a specific line, adding to the customer's bill. Checks: Line status must be Active, Customer owns the line. Logic: Adds data to the line and charges customer based on the plan's refueling rate.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": "ID of the customer who owns the line."
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "gb_amount",
+     "type": "float",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "suspend_line_for_overdue_bill",
+   "description": "Suspends a line for an unpaid bill.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "new_bill_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "contract_ended",
+     "type": "bool",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "assert_data_refueling_amount",
+   "description": "Assert that the data refueling amount is as expected.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "expected_amount",
+     "type": "float",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "assert_line_status",
+   "description": "Assert that the line status is as expected.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "line_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "expected_status",
+     "type": "LineStatus",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "assert_overdue_bill_exists",
+   "description": "Assert that the overdue bill exists.",
+   "params": [
+    {
+     "name": "customer_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "overdue_bill_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "assert_no_overdue_bill",
+   "description": "Assert that either: - the overdue bill is not in the database - the overdue bill is paid",
+   "params": [
+    {
+     "name": "overdue_bill_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  }
+ ],
+ "blocks": []
+}

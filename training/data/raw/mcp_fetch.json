@@ -1,0 +1,53 @@
+{
+ "source": "modelcontextprotocol/servers — src/fetch",
+ "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/fetch/README.md",
+ "license": "MIT",
+ "fetched": "2026-11-13",
+ "kind": "mcp_readme",
+ "raw_sha256": "a4c3574f94c95c75bd26f9da36478b208f694b352e1b8c052c9e6e4855d90ba5",
+ "tools": [
+  {
+   "name": "fetch",
+   "description": "Fetches a URL from the internet and extracts its contents as markdown.",
+   "params": [
+    {
+     "name": "url",
+     "type": "string",
+     "required": true,
+     "description": "URL to fetch"
+    },
+    {
+     "name": "max_length",
+     "type": "integer",
+     "required": false,
+     "description": "Maximum number of characters to return (default: 5000)"
+    },
+    {
+     "name": "start_index",
+     "type": "integer",
+     "required": false,
+     "description": "Start content from this character index (default: 0)"
+    },
+    {
+     "name": "raw",
+     "type": "boolean",
+     "required": false,
+     "description": "Get raw content without markdown conversion (default: false)"
+    },
+    {
+     "name": "timeout_ms",
+     "type": "integer",
+     "required": false,
+     "description": "HTTP request timeout for this call, in milliseconds, from 100 to 600000 (default: the server's timeout, 30000 unless configured; see [Customization - Timeout](#customization---timeout))"
+    },
+    {
+     "name": "url",
+     "type": "string",
+     "required": true,
+     "description": "URL to fetch"
+    }
+   ]
+  }
+ ],
+ "blocks": []
+}

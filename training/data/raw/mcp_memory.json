@@ -1,0 +1,139 @@
+{
+ "source": "modelcontextprotocol/servers — src/memory",
+ "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/README.md",
+ "license": "MIT",
+ "fetched": "2026-11-13",
+ "kind": "mcp_memory_readme",
+ "raw_sha256": "2a01c42ae159174e514132dd528cfb735d1a17df9cba5b9b6daead18e9920c49",
+ "tools": [
+  {
+   "name": "create_entities",
+   "description": "Create multiple new entities in the knowledge graph Ignores entities with existing names (and repeats of a name earlier in the same call); their observations are not added Returns the created entities. When any were skipped, the structured result also lists their names in `skipped`, and a second text item says which were skipped (use `add_observations` to extend an existing entity)",
+   "params": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "description": "Entity identifier"
+    },
+    {
+     "name": "entityType",
+     "type": "string",
+     "required": true,
+     "description": "Type classification"
+    },
+    {
+     "name": "observations",
+     "type": "string[]",
+     "required": true,
+     "description": "Associated observations"
+    }
+   ]
+  },
+  {
+   "name": "create_relations",
+   "description": "Create multiple new relations between entities Skips duplicate relations Fails if either the source or target entity doesn't exist",
+   "params": [
+    {
+     "name": "from",
+     "type": "string",
+     "required": true,
+     "description": "Source entity name"
+    },
+    {
+     "name": "to",
+     "type": "string",
+     "required": true,
+     "description": "Target entity name"
+    },
+    {
+     "name": "relationType",
+     "type": "string",
+     "required": true,
+     "description": "Relationship type in active voice"
+    }
+   ]
+  },
+  {
+   "name": "add_observations",
+   "description": "Add new observations to existing entities Returns added observations per entity Fails if entity doesn't exist",
+   "params": [
+    {
+     "name": "entityName",
+     "type": "string",
+     "required": true,
+     "description": "Target entity"
+    },
+    {
+     "name": "contents",
+     "type": "string[]",
+     "required": true,
+     "description": "New observations to add"
+    }
+   ]
+  },
+  {
+   "name": "delete_entities",
+   "description": "Remove whole entities, with all their observations Cascading deletion of every relation that points to or from a deleted entity To remove a link between two entities and keep both, use `delete_relations`; to remove facts from an entity, use `delete_observations` No error if an entity doesn't exist; the response reports which names were not found",
+   "params": []
+  },
+  {
+   "name": "delete_observations",
+   "description": "Remove specific observations from entities No error if an observation doesn't exist; the response reports how many were deleted",
+   "params": [
+    {
+     "name": "entityName",
+     "type": "string",
+     "required": true,
+     "description": "Target entity"
+    },
+    {
+     "name": "observations",
+     "type": "string[]",
+     "required": true,
+     "description": "Observations to remove"
+    }
+   ]
+  },
+  {
+   "name": "delete_relations",
+   "description": "Remove specific relations from the graph, keeping the entities they connect (to remove an entity itself, use `delete_entities`) A relation is deleted only when `from`, `to` and `relationType` all match a stored one exactly; read the stored `relationType` with `open_nodes` (or `search_nodes`) first if unsure No error if a relation doesn't exist; the response reports how many were deleted",
+   "params": [
+    {
+     "name": "from",
+     "type": "string",
+     "required": true,
+     "description": "Source entity name"
+    },
+    {
+     "name": "to",
+     "type": "string",
+     "required": true,
+     "description": "Target entity name"
+    },
+    {
+     "name": "relationType",
+     "type": "string",
+     "required": true,
+     "description": "Relationship type"
+    }
+   ]
+  },
+  {
+   "name": "read_graph",
+   "description": "Read the entire knowledge graph Optional input: Returns complete graph structure with all entities and relations With `observationLimit`, each entity carries at most that many observations (the first ones, in the order they were added) and an `observationCount` with its total. `observationLimit: 0` returns names, types and counts only: a cheap overview of a large graph, from which `open_nodes` reads the entities you need in full",
+   "params": []
+  },
+  {
+   "name": "search_nodes",
+   "description": "Search for nodes based on query Searches across: Returns matching entities and their relations Optional input:",
+   "params": []
+  },
+  {
+   "name": "open_nodes",
+   "description": "Retrieve specific nodes by name Returns: Silently skips non-existent nodes Optional input: `observationLimit` (integer, 0 or more), as for `read_graph` The full knowledge graph as a readable MCP Resource MIME type: `application/json` Returns the same shape as `read_graph` (entities and relations) Mutation tools (`create_entities`, `create_relations`, `add_observations`, `delete_entities`, `delete_observations`, `delete_relations`) emit `notifications/resources/updated` for this URI, so subscribed clients see live changes How a client subscribes depends on its protocol version: a 2026-07-28 client names the URI in the `resourceSubscriptions` of its `subscriptions/listen` request and gets the updates on that stream; a 2025-era client calls `resources/subscribe`",
+   "params": []
+  }
+ ],
+ "blocks": []
+}

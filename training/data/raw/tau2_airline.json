@@ -1,0 +1,310 @@
+{
+ "source": "sierra-research/tau2-bench — airline domain toolkit",
+ "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/src/tau2/domains/airline/tools.py",
+ "license": "MIT",
+ "fetched": "2026-11-13",
+ "kind": "tau2_tools",
+ "raw_sha256": "6ec01c8c362ab0242eff658fc79547cf9519b93422ab113b6930cb627d202779",
+ "tools": [
+  {
+   "name": "book_reservation",
+   "description": "Book a reservation.",
+   "params": [
+    {
+     "name": "user_id",
+     "type": "str",
+     "required": true,
+     "description": "The ID of the user to book the reservation such as 'sara_doe_496'`."
+    },
+    {
+     "name": "origin",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "destination",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "flight_type",
+     "type": "FlightType",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "cabin",
+     "type": "CabinClass",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "flights",
+     "type": "List[FlightInfo or dict]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "passengers",
+     "type": "List[Passenger or dict]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "payment_methods",
+     "type": "List[Payment or dict]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "total_baggages",
+     "type": "int",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "nonfree_baggages",
+     "type": "int",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "insurance",
+     "type": "Insurance",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "calculate",
+   "description": "Calculate the result of a mathematical expression.",
+   "params": [
+    {
+     "name": "expression",
+     "type": "str",
+     "required": true,
+     "description": "The mathematical expression to calculate, such as '2 + 2'. The expression can contain numbers, operators (+, -, *, /), parentheses, and spaces."
+    }
+   ]
+  },
+  {
+   "name": "cancel_reservation",
+   "description": "Cancel the whole reservation.",
+   "params": [
+    {
+     "name": "reservation_id",
+     "type": "str",
+     "required": true,
+     "description": "The reservation ID, such as 'ZFA04Y'."
+    }
+   ]
+  },
+  {
+   "name": "get_reservation_details",
+   "description": "Get the details of a reservation.",
+   "params": [
+    {
+     "name": "reservation_id",
+     "type": "str",
+     "required": true,
+     "description": "The reservation ID, such as '8JX2WO'."
+    }
+   ]
+  },
+  {
+   "name": "get_user_details",
+   "description": "Get the details of a user, including their reservations.",
+   "params": [
+    {
+     "name": "user_id",
+     "type": "str",
+     "required": true,
+     "description": "The user ID, such as 'sara_doe_496'."
+    }
+   ]
+  },
+  {
+   "name": "list_all_airports",
+   "description": "Returns a list of all available airports.",
+   "params": []
+  },
+  {
+   "name": "search_direct_flight",
+   "description": "Search for direct flights between two cities on a specific date.",
+   "params": [
+    {
+     "name": "origin",
+     "type": "str",
+     "required": true,
+     "description": "The origin city airport in three letters, such as 'JFK'."
+    },
+    {
+     "name": "destination",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "date",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "search_onestop_flight",
+   "description": "Search for one-stop flights between two cities on a specific date.",
+   "params": [
+    {
+     "name": "origin",
+     "type": "str",
+     "required": true,
+     "description": "The origin city airport in three letters, such as 'JFK'."
+    },
+    {
+     "name": "destination",
+     "type": "str",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "date",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "send_certificate",
+   "description": "Send a certificate to a user. Be careful!",
+   "params": [
+    {
+     "name": "user_id",
+     "type": "str",
+     "required": true,
+     "description": "The ID of the user to book the reservation, such as 'sara_doe_496'."
+    },
+    {
+     "name": "amount",
+     "type": "int",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "transfer_to_human_agents",
+   "description": "Transfer the user to a human agent, with a summary of the user's issue. Only transfer if - the user explicitly asks for a human agent - given the policy and the available tools, you cannot solve the user's issue.",
+   "params": [
+    {
+     "name": "summary",
+     "type": "str",
+     "required": true,
+     "description": "A summary of the user's issue."
+    }
+   ]
+  },
+  {
+   "name": "update_reservation_baggages",
+   "description": "Update the baggage information of a reservation.",
+   "params": [
+    {
+     "name": "reservation_id",
+     "type": "str",
+     "required": true,
+     "description": "The reservation ID, such as 'ZFA04Y'"
+    },
+    {
+     "name": "total_baggages",
+     "type": "int",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "nonfree_baggages",
+     "type": "int",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "payment_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "update_reservation_flights",
+   "description": "Update the flight information of a reservation.",
+   "params": [
+    {
+     "name": "reservation_id",
+     "type": "str",
+     "required": true,
+     "description": "The reservation ID, such as 'ZFA04Y'."
+    },
+    {
+     "name": "cabin",
+     "type": "CabinClass",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "flights",
+     "type": "List[FlightInfo or dict]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "payment_id",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "update_reservation_passengers",
+   "description": "Update the passenger information of a reservation.",
+   "params": [
+    {
+     "name": "reservation_id",
+     "type": "str",
+     "required": true,
+     "description": "The reservation ID, such as 'ZFA04Y'."
+    },
+    {
+     "name": "passengers",
+     "type": "List[Passenger or dict]",
+     "required": true,
+     "description": ""
+    }
+   ]
+  },
+  {
+   "name": "get_flight_status",
+   "description": "Get the status of a flight.",
+   "params": [
+    {
+     "name": "flight_number",
+     "type": "str",
+     "required": true,
+     "description": "The flight number."
+    },
+    {
+     "name": "date",
+     "type": "str",
+     "required": true,
+     "description": ""
+    }
+   ]
+  }
+ ],
+ "blocks": []
+}

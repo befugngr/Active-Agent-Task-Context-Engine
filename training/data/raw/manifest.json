@@ -1,0 +1,131 @@
+{
+ "generated": "2026-11-13",
+ "sources": {
+  "lovable_tools": {
+   "kind": "lovable_tools",
+   "source": "x1xhlol/system-prompts-and-models-of-ai-tools — Lovable",
+   "url": "https://raw.githubusercontent.com/x1xhlol/system-prompts-and-models-of-ai-tools/main/Lovable/Agent%20Tools.json",
+   "license": "GPLv3 (collection); real published tool schemas",
+   "fetched": "2026-11-13",
+   "n_tools": 26,
+   "n_blocks": 0,
+   "raw_sha256": "f1c7771d6b929a6b37a6b5d37479eb4572ad4261c1839ae6459540fac2429430",
+   "location": "data/raw/lovable_tools.json"
+  },
+  "mcp_fetch": {
+   "kind": "mcp_readme",
+   "source": "modelcontextprotocol/servers — src/fetch",
+   "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/fetch/README.md",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "n_tools": 1,
+   "n_blocks": 0,
+   "raw_sha256": "a4c3574f94c95c75bd26f9da36478b208f694b352e1b8c052c9e6e4855d90ba5",
+   "location": "data/raw/mcp_fetch.json"
+  },
+  "mcp_memory": {
+   "kind": "mcp_memory_readme",
+   "source": "modelcontextprotocol/servers — src/memory",
+   "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/memory/README.md",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "n_tools": 9,
+   "n_blocks": 0,
+   "raw_sha256": "2a01c42ae159174e514132dd528cfb735d1a17df9cba5b9b6daead18e9920c49",
+   "location": "data/raw/mcp_memory.json"
+  },
+  "sysprompt_devin": {
+   "kind": "system_prompt",
+   "source": "x1xhlol/system-prompts-and-models-of-ai-tools — Devin AI",
+   "url": "https://raw.githubusercontent.com/x1xhlol/system-prompts-and-models-of-ai-tools/main/Devin%20AI/Prompt.txt",
+   "license": "GPLv3 (collection); real published prompt",
+   "fetched": "2026-11-13",
+   "n_tools": 0,
+   "n_blocks": 35,
+   "raw_sha256": "cf3014c72f70ea0486ef100bf49fb782f5a0d9cef7de34c35f51f4c0eff7785f",
+   "location": "data/raw/sysprompt_devin.json"
+  },
+  "sysprompt_lovable": {
+   "kind": "system_prompt",
+   "source": "x1xhlol/system-prompts-and-models-of-ai-tools — Lovable",
+   "url": "https://raw.githubusercontent.com/x1xhlol/system-prompts-and-models-of-ai-tools/main/Lovable/Agent%20Prompt.txt",
+   "license": "GPLv3 (collection); real published prompt",
+   "fetched": "2026-11-13",
+   "n_tools": 0,
+   "n_blocks": 35,
+   "raw_sha256": "a1e151e6af8fd2a13d4ffde10d044a47e78342e99714c239332d102bf19c57e8",
+   "location": "data/raw/sysprompt_lovable.json"
+  },
+  "sysprompt_windsurf": {
+   "kind": "system_prompt",
+   "source": "x1xhlol/system-prompts-and-models-of-ai-tools — Windsurf",
+   "url": "https://raw.githubusercontent.com/x1xhlol/system-prompts-and-models-of-ai-tools/main/Windsurf/Prompt%20Wave%2011.txt",
+   "license": "GPLv3 (collection); real published prompt",
+   "fetched": "2026-11-13",
+   "n_tools": 0,
+   "n_blocks": 8,
+   "raw_sha256": "fc92ef70ca18cb3fbfd013f8e5e3990bc52c00527aa2aafd2ae37375e305a5ab",
+   "location": "data/raw/sysprompt_windsurf.json"
+  },
+  "tau2_airline": {
+   "kind": "tau2_tools",
+   "source": "sierra-research/tau2-bench — airline domain toolkit",
+   "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/src/tau2/domains/airline/tools.py",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "n_tools": 14,
+   "n_blocks": 0,
+   "raw_sha256": "6ec01c8c362ab0242eff658fc79547cf9519b93422ab113b6930cb627d202779",
+   "location": "data/raw/tau2_airline.json"
+  },
+  "tau2_retail": {
+   "kind": "tau2_tools",
+   "source": "sierra-research/tau2-bench — retail domain toolkit",
+   "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/src/tau2/domains/retail/tools.py",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "n_tools": 16,
+   "n_blocks": 0,
+   "raw_sha256": "d0a9afdd44dbb1e7b1b4d19e0acf8ba9e3c99db78f775383a4b63fe5b0ccf52a",
+   "location": "data/raw/tau2_retail.json"
+  },
+  "tau2_telecom": {
+   "kind": "tau2_tools",
+   "source": "sierra-research/tau2-bench — telecom domain toolkit",
+   "url": "https://raw.githubusercontent.com/sierra-research/tau2-bench/main/src/tau2/domains/telecom/tools.py",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "n_tools": 21,
+   "n_blocks": 0,
+   "raw_sha256": "d9d080a61b99a47523c838fe8036451ff7dfbd285946b3e87554e1033cbac44a",
+   "location": "data/raw/tau2_telecom.json"
+  },
+  "mcp_filesystem": {
+   "kind": "legacy",
+   "source": "modelcontextprotocol/servers — src/filesystem",
+   "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/README.md",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "location": "sources_real/mcp_filesystem.json",
+   "n_tools": 16
+  },
+  "mcp_git": {
+   "kind": "legacy",
+   "source": "modelcontextprotocol/servers — src/git",
+   "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/git/README.md",
+   "license": "MIT",
+   "fetched": "2026-11-13",
+   "location": "sources_real/mcp_git.json",
+   "n_tools": 16
+  },
+  "error_reports": {
+   "kind": "legacy",
+   "source": "multiple",
+   "url": "multiple",
+   "license": "public issue tracker content",
+   "fetched": "",
+   "location": "sources_real/error_reports.json",
+   "n_reports": 32
+  }
+ }
+}
