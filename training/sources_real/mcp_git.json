@@ -1,0 +1,60 @@
+{
+  "source": "modelcontextprotocol/servers — src/git",
+  "url": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/git/README.md",
+  "license": "MIT",
+  "fetched": "2026-11-13",
+  "note": "Real MCP server tool definitions. Used in TRAIN trajectories (the holdout toolset is filesystem, not git).",
+  "tools": [
+    {"name": "git_status", "description": "Shows the working tree status", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"}]},
+    {"name": "git_diff_unstaged", "description": "Shows changes in working directory not yet staged", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "context_lines", "type": "number", "required": false, "description": "Number of context lines to show (default 3)"}]},
+    {"name": "git_diff_staged", "description": "Shows changes that are staged for commit", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "context_lines", "type": "number", "required": false, "description": "Number of context lines to show (default 3)"}]},
+    {"name": "git_diff", "description": "Shows differences between branches or commits, or across a revision range", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "target", "type": "string", "required": true, "description": "Target branch or commit to compare with, or a revision range a..b or a...b; an omitted endpoint means HEAD"},
+      {"name": "context_lines", "type": "number", "required": false, "description": "Number of context lines to show (default 3)"}]},
+    {"name": "git_commit", "description": "Records changes to the repository", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "message", "type": "string", "required": true, "description": "Commit message"}]},
+    {"name": "git_add", "description": "Adds file contents to the staging area", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "files", "type": "string[]", "required": true, "description": "Non-empty array of file paths to stage; [\".\"] stages everything"}]},
+    {"name": "git_reset", "description": "Unstages all staged changes", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"}]},
+    {"name": "git_log", "description": "Shows the commit logs with optional date filtering", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "max_count", "type": "number", "required": false, "description": "Maximum number of commits to show, at least 1 (default 10)"},
+      {"name": "start_timestamp", "type": "string", "required": false, "description": "Start timestamp for filtering commits (ISO 8601, relative dates, or absolute dates)"},
+      {"name": "end_timestamp", "type": "string", "required": false, "description": "End timestamp for filtering commits"}]},
+    {"name": "git_create_branch", "description": "Creates a new branch", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "branch_name", "type": "string", "required": true, "description": "Name of the new branch"},
+      {"name": "base_branch", "type": "string", "required": false, "description": "Branch, tag or commit SHA to create from (defaults to the current branch)"}]},
+    {"name": "git_checkout", "description": "Switches branches", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "branch_name", "type": "string", "required": true, "description": "Branch to checkout; a sha, tag or other revision detaches HEAD"}]},
+    {"name": "git_merge", "description": "Merges a branch into the current branch, or changes nothing", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "source_branch", "type": "string", "required": true, "description": "Branch, tag or commit to merge into the current branch"},
+      {"name": "fast_forward_only", "type": "boolean", "required": false, "description": "Only fast-forward, failing if the branches have diverged (default true)"}]},
+    {"name": "git_show", "description": "Shows the contents of a commit, or of a file or directory at a revision", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to Git repository"},
+      {"name": "revision", "type": "string", "required": true, "description": "The revision (commit hash, branch name, tag) or object spec (HEAD:path/to/file) to show"}]},
+    {"name": "git_branch", "description": "List Git branches", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to the Git repository"},
+      {"name": "branch_type", "type": "string", "required": false, "description": "Whether to list local branches (local), remote branches (remote) or all branches (all)"},
+      {"name": "contains", "type": "string", "required": false, "description": "The commit sha that branch should contain"},
+      {"name": "not_contains", "type": "string", "required": false, "description": "The commit sha that branch should NOT contain"}]},
+    {"name": "git_remote", "description": "Lists the repository's remotes with their fetch and push URLs, like git remote -v", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to the Git repository"}]},
+    {"name": "git_commit_message", "description": "Prompt: asks the model for a commit message for the staged changes (embeds the staged diff)", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to the Git repository"}]},
+    {"name": "git_summarize_changes", "description": "Prompt: asks the model to summarize the working tree's changes, or the diff against a branch or commit", "params": [
+      {"name": "repo_path", "type": "string", "required": true, "description": "Path to the Git repository"},
+      {"name": "target", "type": "string", "required": false, "description": "Branch or commit to diff against; without it the working tree's status and diffs are summarized"}]}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {"repo": "redis/redis", "url": "https://github.com/redis/redis/issues?q=is%3Aissue+label%3Abug+is%3Aopen", "fetched": "2026-11-13", "license": "public issue tracker content"},
+    {"repo": "python/cpython", "url": "https://github.com/python/cpython/issues?q=is%3Aissue+label%3Acrash+%E2%9C%85+linked+PR", "fetched": "2026-11-13", "license": "public issue tracker content"}
+  ],
+  "note": "Real public bug/error reports. Used as: error outcome texts for error-recovery trajectories, and D (doc) items describing known failure modes. Verbatim titles.",
+  "reports": [
+    {"repo": "redis/redis", "id": 16245, "title": "[BUG] clusterManagerCommandCreate out-of-bounds write in master->slots[j] when masters_count > CLUSTER_MANAGER_SLOTS"},
+    {"repo": "redis/redis", "id": 16237, "title": "[BUG] XDELEX ACKED replies 2 instead of -1 for an ID that is not in the stream"},
+    {"repo": "redis/redis", "id": 16234, "title": "[BUG] redis-cli --json prints infinite and NaN doubles as inf / -inf / nan, which is not valid JSON"},
+    {"repo": "redis/redis", "id": 16208, "title": "[BUG] Reading a compressed list after LINSERT/LSET changes its size without updating the per-slot memory accounting"},
+    {"repo": "redis/redis", "id": 16206, "title": "[BUG] SMOVE with the same source and destination skips the per-slot memory accounting"},
+    {"repo": "redis/redis", "id": 16205, "title": "[BUG] ZINTERSTORE/ZUNIONSTORE with a repeated key apply the input's allocation change twice to the per-slot memory accounting"},
+    {"repo": "redis/redis", "id": 16204, "title": "[BUG] SDIFF/SINTER with a repeated key apply the set's allocation change twice to the per-slot memory accounting"},
+    {"repo": "redis/redis", "id": 16202, "title": "[BUG] VADD updates to existing elements are not appended to AOF and revert after restart (8.10.3)"},
+    {"repo": "redis/redis", "id": 16195, "title": "[BUG] Set member TTL: deleting the last member via SISMEMBER/SMISMEMBER/SMOVE miscounts the key-size histogram"},
+    {"repo": "redis/redis", "id": 16169, "title": "[BUG] BGSAVE during replica dict resize can leave replica with higher memory usage than master"},
+    {"repo": "redis/redis", "id": 16159, "title": "[BUG] possible integer overflow in counter"},
+    {"repo": "redis/redis", "id": 16147, "title": "[BUG] Redis Sentinel not sending SNI when connecting to master"},
+    {"repo": "redis/redis", "id": 16145, "title": "[BUG] JSON.GET with a long || filter chain crashes redis-server (stack overflow in evaluate_filter)"},
+    {"repo": "redis/redis", "id": 16132, "title": "[BUG] Keyspace dict never shrinks while at maxmemory: dictResizeAllowed() refuses the shrink, so after lowering maxmemory the table stays at peak size and writes get OOM"},
+    {"repo": "redis/redis", "id": 16131, "title": "[BUG] Hash-field active expiry spends its per-cycle quota once per database: 66 ms expire cycles at the default 16 databases"},
+    {"repo": "redis/redis", "id": 16130, "title": "[BUG] ASM: source acknowledges writes that are lost when the write-pause timeout fires after STREAM-EOF"},
+    {"repo": "redis/redis", "id": 16084, "title": "[BUG] ARGREP compiles client regular expressions with unbounded cost — a short pattern stalls the whole server"},
+    {"repo": "python/cpython", "id": 161849, "title": "Segfault compiling a class that binds __classdict__ and contains a generic class"},
+    {"repo": "python/cpython", "id": 161792, "title": "Crash when a callable iterator is shared between threads"},
+    {"repo": "python/cpython", "id": 161863, "title": "Possible NULL-related SystemError when interpreter is not fully initialized"},
+    {"repo": "python/cpython", "id": 161861, "title": "http client putrequest changes active continue timeout after rejected call"},
+    {"repo": "python/cpython", "id": 161837, "title": "sqlite3: exception from a collation callback is replaced by SystemError"},
+    {"repo": "python/cpython", "id": 161840, "title": "ctypes: array slice assignment replaces the value's __len__ exception with a ValueError"},
+    {"repo": "python/cpython", "id": 161821, "title": "Building with LTO and Clang 20 on Debian fails to link"},
+    {"repo": "python/cpython", "id": 161814, "title": "regex: Improper handling of Unicode Properties in character set 3.16a2"},
+    {"repo": "python/cpython", "id": 161807, "title": "ElementTree: empty path makes find()/findall()/findtext() raise TypeError"},
+    {"repo": "python/cpython", "id": 161808, "title": "ElementTree: invalid paths raise KeyError instead of SyntaxError, and C and Python disagree on them"},
+    {"repo": "python/cpython", "id": 161805, "title": "ARCHFLAGS does not properly override -arch in sysconfig.get_config_vars() values since Python 3.13"},
+    {"repo": "python/cpython", "id": 161782, "title": "Emscripten build fails when WebAssembly reference types are disabled"},
+    {"repo": "python/cpython", "id": 161870, "title": "test_build_details.test_platform fails for 32-bit builds on a 64-bit kernel"},
+    {"repo": "python/cpython", "id": 161868, "title": "Short, frequent GIL releases block other threads for seconds"},
+    {"repo": "python/cpython", "id": 161848, "title": "macOS 'Hide' handled improperly in tkinter with Tk >= 9.0"}
+  ]
+}
