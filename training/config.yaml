@@ -1,0 +1,64 @@
+# JIT 8B selector fine-tune — central configuration
+# One source of truth for every script (01-04, inference, judge, run_pipeline).
+# Values here OVERRIDE nothing silently: scripts read this file and fail
+# loudly on unknown keys or missing sections. Hyperparameter provenance is
+# in the comments; every number was fact-checked 2026-11-14 (see
+# training/RESEARCH.md).
+
+model:
+  base: "unsloth/Qwen3-8B"          # decision record: RESEARCH.md §1
+                                    # (Qwen3.5-9B is the raw-capability
+                                    # leader at ~9B but QLoRA-4bit is
+                                    # NOT recommended on it by Unsloth;
+                                    # Qwen3-8B keeps the approved SFT+QLoRA
+                                    # config + stable vLLM + full prefix
+                                    # caching for the 250ms gate)
+  max_seq_length: 8192              # spec band 4096-8192; measured prompts
+                                    # p99 ~1.5k tokens, 8192 = headroom
+  chat_template: "qwen3-chatml"     # <|im_start|>...<|im_end|> markers
+
+lora:
+  r: 16                             # Unsloth: "Choose 16 or 32"; QLoRA
+                                    # paper: rank matters little with
+                                    # all-linear targeting
+  alpha: 16                         # alpha == rank (Unsloth: 1x or 2x)
+  dropout: 0.0                      # Unsloth: "not that useful, default 0"
+  target_modules: [q, k, v, o, gate, up, down]   # all linear layers;
+                                    # the trainer appends the _proj suffix
+  load_in_4bit: true                # QLoRA 4-bit base, merged 16-bit export
+
+train:
+  epochs: 2                         # hard cap 3 (>3 = overfit risk)
+  learning_rate: 2.0e-4             # Unsloth QLoRA starting point, cosine
+  warmup_ratio: 0.03
+  per_device_batch: 2
+  grad_accum: 4
+  eval_steps: 50                    # val_loss watch; best checkpoint wins
+  seed: 3407
+  gpu: "L4"                         # 24GB @ $0.80/hr (Modal)
+  train_on_responses_only: true     # system+user tokens fully masked
+
+paths:
+  processed_dir: "training/data/processed"
+  train_file: "training/data/processed/train.jsonl"
+  val_file: "training/data/processed/val.jsonl"
+  test_file: "training/data/processed/test.jsonl"
+  stress_file: "training/data/processed/stress_eval.jsonl"
+  weights_volume: "jit-selector-weights"
+  data_volume: "jit-selector-data"
+
+splits:
+  val_fraction: 0.07                # 80-90/5-10/5-10 contract
+  # test = the untouched held-out stream (4 industries + held-out real
+  # toolsets); never seen by the trainer
+
+judge:
+  min_dim: 5                        # stage 4: every dimension >= 5
+  min_mean: 6.5                     #          and mean >= 6.5 (top-tier)
+  max_calls_per_segment: 45         # shared-API burst hygiene (measured
+                                    # provider limit ~45-50 sustained)
+
+export:
+  merged_16bit: true                # the SERVING checkpoint for vLLM
+  gguf: false                       # optional llama.cpp artifact, off by
+                                    # default (production serves vLLM fp8)
